@@ -1,0 +1,21 @@
+﻿@model Wishes
+@using System.Text.Json;
+@using Microsoft.AspNetCore.Http;
+
+@{
+    string? myWishList = Context.Session.GetString("wish");
+    Wishes? myWishes = JsonSerializer.Deserialize<Wishes>(myWishList);
+
+
+}
+
+<img src="~/Images/smoke.jpg" class="img-fluid" style="position:absolute;top:0;left:0;width:100%;z-index:-1;" />
+<div class="bg-light p-4 rounded-left" style="width:50%; opacity:.8;">
+    <h2>Here are your three wishes:</h2>
+   <ul> 
+       <li>@myWishes.Wish1</li>
+         <li>@myWishes.Wish2</li>
+        <li>@myWishes.Wish3</li>
+   </ul>
+
+</div>
